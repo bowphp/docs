@@ -210,6 +210,43 @@ In addition to the conditional directives already discussed, the `%isset`, `%emp
 
 > You can add `%else` to perform an opposite action.
 
+## The `%switch` directive
+
+:::info
+Available since Tintin 3.2.0, which requires PHP 8.2. In an existing project, run `composer update bowphp/tintin` to get it.
+:::
+
+When one value can take several known forms, a `%switch` reads better than a chain of `%elseif`. You build it with the `%switch`, `%case`, `%default` and `%endswitch` directives, which work like PHP's `switch`:
+
+```t
+%switch($order->status)
+  %case("paid")
+    <span class="badge green">Paid</span>
+    %stop
+  %case("refunded")
+    <span class="badge grey">Refunded</span>
+    %stop
+  %default
+    <span class="badge orange">Pending</span>
+%endswitch
+```
+
+End each case with `%stop` (it compiles to PHP's `break`). Without it, the next case runs too, as in PHP:
+
+```t
+%switch($plan)
+  %case("pro")
+    <li>Priority support</li>
+  %case("starter")
+    <li>Email support</li>
+    %stop
+%endswitch
+```
+
+With this template, the `pro` plan shows both lines and the `starter` plan shows only the second.
+
+> `%case` takes any PHP expression in its parentheses, for example `%case(Status::PAID)`. You can indent the template freely, and a `%switch` can sit inside a `%loop` or another `%switch`.
+
 ## The `%loop` / `%for` / `%while` directives
 
 You will often need to create lists or repeat actions over a set of elements. For example, displaying all the users of your platform.
